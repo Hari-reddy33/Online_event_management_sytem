@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration | Event System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0;
+        }
+
+        .reg-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .reg-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .reg-header h2 {
+            font-weight: 700;
+            color: #764ba2;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .form-control {
+            border-radius: 8px;
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .age-display {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #4834d4;
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 12px;
+            width: 100%;
+            border-radius: 10px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="reg-card">
+        <div class="reg-header">
+            <i class="fas fa-user-plus fa-3x mb-3" style="color: #764ba2;"></i>
+            <h2>Create Your Account</h2>
+            <p class="text-muted">Join us to start booking your dream events</p>
+        </div>
+
+        <form action="/register" method="POST" class="row g-3">
+            <div class="col-md-12">
+                <label class="form-label">Full Name</label>
+                <input type="text" name="name" class="form-control" placeholder="John Doe" required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Date of Birth</label>
+                <input type="date" id="dob" name="dob" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Calculated Age</label>
+                <input type="number" id="age" name="age" class="form-control age-display" placeholder="Age" readonly>
+            </div>
+
+            <div class="col-md-12">
+                <label class="form-label">Permanent Address</label>
+                <textarea name="address" class="form-control" rows="2" placeholder="Street, City, Country" required></textarea>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Contact Number</label>
+                <input type="tel" name="phone" class="form-control" placeholder="+1 234 567 890" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Email ID</label>
+                <input type="email" name="email" class="form-control" placeholder="john@example.com" required>
+            </div>
+
+            <div class="col-md-12">
+                <label class="form-label">Create Password</label>
+                <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+            </div>
+
+            <div class="col-12">
+                <button type="submit" class="btn-register">Register Now</button>
+            </div>
+        </form>
+
+        <div class="text-center mt-4">
+            <span class="text-muted">Already have an account?</span> 
+            <a href="/login?role=user" class="text-decoration-none" style="color: #764ba2; font-weight: 600;">Login here</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('dob').addEventListener('change', function() {
+            const birthDate = new Date(this.value);
+            const today = new Date();
+            
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            
+            // Adjust age if birthday hasn't happened yet this year
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            
+            if (age >= 0) {
+                document.getElementById('age').value = age;
+            } else {
+                document.getElementById('age').value = 0;
+            }
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Control Panel | Event System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --admin-dark: #1a1a2e;
+            --accent-radiant: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5;
+        }
+
+        .navbar-admin {
+            background: var(--admin-dark);
+            color: white;
+            padding: 15px 30px;
+        }
+
+        .dashboard-container {
+            padding: 40px;
+        }
+
+        .card-stats {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-bottom: 4px solid #3a7bd5;
+            margin-bottom: 30px;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+
+        .table thead {
+            background: #f8f9fa;
+            color: #1a1a2e;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .validate-check {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #2ecc71;
+        }
+
+        h3 { font-weight: 700; color: #1a1a2e; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar-admin d-flex justify-content-between align-items-center">
+        <h4 class="mb-0"><i class="fas fa-user-shield me-2"></i> Organizer Dashboard</h4>
+        <div>
+            <span class="me-3">Welcome, Admin</span>
+            <a href="/logout" class="btn btn-outline-light btn-sm">Logout</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        
+        <div class="table-container">
+            <h3 class="mb-4">Recent Event Bookings</h3>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Client Name</th>
+                            <th>Age/Contact</th>
+                            <th>Event Type</th>
+                            <th>Expected Guests</th>
+                            <th>Schedule (From-To)</th>
+                            <th>Address</th>
+                            <th>Status</th>
+                            <th class="text-center">Validate</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in all_bookings %}
+                        <tr>
+                            <td><strong>{{ booking.user_name }}</strong></td>
+                            <td>
+                                <div class="small">{{ booking.user_age }} yrs</div>
+                                <div class="text-muted small">{{ booking.user_phone }}</div>
+                            </td>
+                            <td><span class="text-primary fw-bold">{{ booking.event_type }}</span></td>
+                            <td>{{ booking.guests }} People</td>
+                            <td>
+                                <div class="small text-success">{{ booking.start_date }}</div>
+                                <div class="small text-danger">{{ booking.end_date }}</div>
+                            </td>
+                            <td class="small">{{ booking.user_address }}</td>
+                            <td>
+                                {% if booking.status == 'Accepted' %}
+                                <span class="status-badge bg-success text-white">Accepted</span>
+                                {% else %}
+                                <span class="status-badge bg-warning">Pending</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-center">
+                                <form action="/admin/validate/{{ booking.id }}" method="POST">
+                                    <input type="checkbox" class="validate-check" 
+                                           onchange="this.form.submit()" 
+                                           {% if booking.status == 'Accepted' %} checked disabled {% endif %}>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <h3 class="mb-4">System User Database</h3>
+            <div class="table-responsive">
+                <table class="table table-sm table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Full Name</th>
+                            <th>DOB</th>
+                            <th>Email Address</th>
+                            <th>Contact</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in all_users %}
+                        <tr>
+                            <td>#{{ user.id }}</td>
+                            <td>{{ user.name }}</td>
+                            <td>{{ user.dob }}</td>
+                            <td>{{ user.email }}</td>
+                            <td>{{ user.phone }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

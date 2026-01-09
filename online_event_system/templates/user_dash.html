@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard | Event System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --sidebar-bg: #2c3e50;
+            --accent-color: #764ba2;
+            --hover-color: #34495e;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f7f9;
+            margin: 0;
+            display: flex;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 280px;
+            height: 100vh;
+            background: var(--sidebar-bg);
+            color: white;
+            position: fixed;
+            padding-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .nav-item {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav-item i {
+            margin-right: 15px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: var(--hover-color);
+            color: white;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            width: calc(100% - 280px);
+            padding: 40px;
+            min-height: 100vh;
+        }
+
+        .welcome-banner {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .status-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .badge-pending { background-color: #f1c40f; color: #000; }
+        .badge-accepted { background-color: #2ecc71; color: #fff; }
+
+        .logout-btn {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            padding: 15px 25px;
+            color: #e74c3c;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h4>EventPlanner</h4>
+            <small class="text-muted">Client Portal</small>
+        </div>
+        
+        <nav class="nav-menu">
+            <a href="/user_dash" class="nav-item active">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+            <a href="/book_event" class="nav-item">
+                <i class="fas fa-calendar-plus"></i> Book an Event
+            </a>
+            <a href="/history" class="nav-item">
+                <i class="fas fa-history"></i> My Booking History
+            </a>
+            <a href="/profile" class="nav-item">
+                <i class="fas fa-user-circle"></i> My Profile
+            </a>
+        </nav>
+
+        <a href="/logout" class="logout-btn">
+            <i class="fas fa-sign-out-alt me-2"></i> Logout
+        </a>
+    </div>
+
+    <div class="main-content">
+        <div class="welcome-banner">
+            <h2>Welcome back, {{ user_name }}! 👋</h2>
+            <p class="text-muted mb-0">Manage your events and track your booking status here.</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <h5 class="mb-4">Current Status of Your Requests</h5>
+                
+                {% if last_booking %}
+                <div class="status-card">
+                    <div>
+                        <h6 class="mb-1"><strong>{{ last_booking.type }}</strong></h6>
+                        <p class="mb-0 text-muted small">Scheduled for: {{ last_booking.date }}</p>
+                    </div>
+                    <div>
+                        {% if last_booking.status == 'Accepted' %}
+                        <span class="badge badge-accepted p-2 px-3">
+                            <i class="fas fa-check-circle me-1"></i> Your request has been accepted!
+                        </span>
+                        {% else %}
+                        <span class="badge badge-pending p-2 px-3">
+                            <i class="fas fa-clock me-1"></i> Pending Approval
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% else %}
+                <div class="text-center py-5 bg-white rounded shadow-sm">
+                    <i class="fas fa-calendar-day fa-3x text-light mb-3"></i>
+                    <p class="text-muted">You haven't booked any events yet.</p>
+                    <a href="/book_event" class="btn btn-primary btn-sm" style="background: var(--accent-color); border:none;">Book Now</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

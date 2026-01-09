@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Event | Event System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --sidebar-bg: #2c3e50;
+            --accent-color: #764ba2;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f7f9;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 280px;
+            height: 100vh;
+            background: var(--sidebar-bg);
+            color: white;
+            position: fixed;
+            padding-top: 20px;
+        }
+
+        .nav-item {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+        }
+
+        .nav-item.active {
+            background: #34495e;
+            border-left: 4px solid var(--accent-color);
+            color: white;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            width: calc(100% - 280px);
+            padding: 40px;
+        }
+
+        .booking-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-label { font-weight: 600; color: #444; margin-top: 10px; }
+        
+        .btn-confirm {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header text-center pb-4">
+            <h4>EventPlanner</h4>
+        </div>
+        <nav>
+            <a href="/user_dash" class="nav-item">
+                <i class="fas fa-home me-2"></i> Dashboard
+            </a>
+            <a href="/book_event" class="nav-item active">
+                <i class="fas fa-calendar-plus me-2"></i> Book an Event
+            </a>
+            <a href="/history" class="nav-item">
+                <i class="fas fa-history me-2"></i> My History
+            </a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="booking-card">
+            <h2 class="mb-4 text-center">Reserve Your Occasion</h2>
+            <form id="bookingForm" action="/submit_booking" method="POST">
+                
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label">Type of Occasion</label>
+                        <select name="event_type" class="form-select form-control" required>
+                            <option value="" selected disabled>Choose the nature of your event...</option>
+                            <option value="Grand Birthday Celebration">Grand Birthday Celebration</option>
+                            <option value="Marriage Ceremony">Marriage Ceremony</option>
+                            <option value="Wedding Reception">Wedding Reception</option>
+                            <option value="Intimate Small Gathering">Intimate Small Gathering</option>
+                            <option value="Social Kitty Party">Social Kitty Party</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">From Date & Time</label>
+                        <input type="datetime-local" name="start_date" class="form-control" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">To Date & Time</label>
+                        <input type="datetime-local" name="end_date" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-12 mb-4">
+                        <label class="form-label">Number of Guests Expected</label>
+                        <input type="number" name="guests" class="form-control" placeholder="Enter number of attendees" min="1" required>
+                        <small class="text-muted">Enter a custom number or use the arrows.</small>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button type="button" class="btn-confirm" data-bs-toggle="modal" data-bs-target="#successModal">
+                        Confirm Booking Request
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow" style="border-radius: 20px;">
+                <div class="modal-body text-center p-5">
+                    <i class="fas fa-check-circle fa-5x text-success mb-4"></i>
+                    <h4>Details Recorded Successfully!</h4>
+                    <p class="text-muted">Our event organizers have received your request. We will get back to you in a short time.</p>
+                    <button type="button" class="btn btn-primary mt-3 px-4" onclick="document.getElementById('bookingForm').submit();" style="background: var(--accent-color); border:none;">Great, Thank You!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
